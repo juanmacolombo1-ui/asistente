@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Asistente">
+  <title>Asistente</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript>Esta app necesita JavaScript.</noscript>
+
+  <!-- Login -->
+  <section id="login" class="login oculto">
+    <div class="login-caja">
+      <div class="logo">🧠</div>
+      <h1>Asistente</h1>
+      <p>Tareas, hábitos y recordatorios que te avisan de verdad.</p>
+      <form id="form-login">
+        <input id="login-email" type="email" placeholder="tu@email.com" required autocomplete="username">
+        <input id="login-clave" type="password" placeholder="Contraseña (mínimo 8)" required minlength="8" autocomplete="current-password">
+        <button class="btn primario" type="submit" value="entrar">Entrar</button>
+        <button class="btn" type="submit" value="crear" id="btn-crear">Crear mi cuenta (solo la primera vez)</button>
+      </form>
+      <p id="login-msg" class="tenue"></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="oculto">
+    <header class="barra">
+      <h1 id="titulo-seccion">Ahora</h1>
+      <span id="estado-sync" class="tenue"></span>
+    </header>
+
+    <main id="contenido"></main>
+
+    <nav class="pestanas">
+      <button data-sec="ahora" class="activa"><span>⚡</span>Ahora</button>
+      <button data-sec="agenda"><span>📅</span>Agenda</button>
+      <button data-sec="tareas"><span>✅</span>Tareas</button>
+      <button data-sec="compras"><span>🛒</span>Compras</button>
+      <button data-sec="proyectos"><span>📁</span>Proyectos</button>
+      <button data-sec="mas"><span>☰</span>Más</button>
+    </nav>
+  </div>
+
+  <dialog id="modal"><form method="dialog" id="modal-cuerpo"></form></dialog>
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
